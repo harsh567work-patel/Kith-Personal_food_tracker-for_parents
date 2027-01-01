@@ -1,0 +1,278 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+:root {
+  /* Base Warm Off-White & Cards */
+  --kh-bg: #f7f6f2;
+  --kh-surface: #efece4;
+  --kh-surface-elevated: #ffffff;
+  --kh-border: #e5e0d5;
+
+  /* Ink & Typography */
+  --kh-ink: #1d1b2c;
+  --kh-muted: #5b596e;
+
+  /* Primary Deep Green + YumLog Coral, Sunny, Nori & Donut Tokens */
+  --kh-primary: #2d5a3e;
+  --kh-primary-hover: #234731;
+  --kh-primary-ink: #ffffff;
+  --kh-primary-soft: #dce8df;
+  --kh-coral: #f2533a;
+  --kh-coral-deep: #e53e30;
+  --kh-coral-light: #ff8d6b;
+  --kh-coral-bubble: #ffe3dc;
+  --kh-coral-rule: #6e170c;
+  --kh-sunny: #ffc93c;
+  --kh-nori: #10231b;
+  --kh-nori-card: #1b3a2d;
+  --kh-donut: #ffc3d6;
+  --kh-warm-amber: #c28538;
+  --kh-warm-soft: #fff4df;
+  --kh-error: #c23b3b;
+
+  /* Tracker Macro & Waveform Colors (Dribbble 27902281) */
+  --kh-macro-protein: #ef4444;
+  --kh-macro-fats: #f59e0b;
+  --kh-macro-carbs: #3b82f6;
+  --kh-macro-fiber: #16a34a;
+  --kh-macro-calcium: #0ea5e9;
+  --kh-macro-iron: #e11d48;
+  --kh-macro-vitc: #eab308;
+  --kh-macro-sodium: #6366f1;
+  --kh-macro-sugar: #ec4899;
+  --kh-dark-pill: #141418;
+
+  /* Drink Tracker Pastel Bento & Bottle Colors */
+  --kh-bento-blue: #c4dcff;
+  --kh-bento-lime: #e3f0ba;
+  --kh-bento-amber: #fbd59b;
+  --kh-bento-lavender: #d6c4fb;
+  --kh-bottle-liquid: #a9cbff;
+  --kh-bottle-cap: #2563eb;
+
+  /* Typefaces */
+  --kh-font-serif: 'Lora', Georgia, serif;
+  --kh-font-display: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif;
+  --kh-font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+
+  /* Accessibility Targets */
+  --kh-min-body-size: 1rem;      /* 16px */
+  --kh-min-tap-target: 2.75rem;  /* 44px */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--kh-bg);
+  color: var(--kh-ink);
+  font-family: var(--kh-font-sans);
+  font-size: var(--kh-min-body-size);
+  line-height: 1.5;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-serif-heading {
+  font-family: var(--kh-font-serif);
+}
+
+.font-yum-display {
+  font-family: var(--kh-font-display);
+  letter-spacing: -0.03em;
+}
+
+.photo-grayscale-warm {
+  filter: grayscale(85%) sepia(12%) contrast(98%);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* YumLog Hero Gradient */
+.yum-hero-surface {
+  background:
+    radial-gradient(52% 62% at 76% 52%, rgb(255 141 107 / 0.62), transparent 72%),
+    var(--kh-coral);
+}
+
+/* YumLog Scroll-Triggered Spoken Word Reveal (.hearing -> .heard) */
+.yum-hearing .yum-w {
+  display: inline-block;
+  padding: 0.16em 0.08em;
+  margin: -0.16em -0.08em;
+  opacity: 0;
+  filter: blur(0.16em);
+  transform: translateY(0.16em);
+  transition:
+    opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 70ms),
+    filter 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 70ms),
+    transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 70ms);
+}
+
+.yum-hearing.yum-heard .yum-w {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* YumLog Floating Speech Chips (@keyframes bob) */
+@keyframes yumBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.yum-bob {
+  animation: yumBob 6.5s ease-in-out infinite;
+}
+
+/* YumLog Drifting Cloud Chat Bubbles */
+@keyframes yumDrift {
+  0%, 100% {
+    margin-top: 0px;
+  }
+  50% {
+    margin-top: -6px;
+  }
+}
+
+.yum-cloud-bubble {
+  border-radius: 22px 22px 6px 22px;
+  background-color: var(--kh-coral-bubble);
+  color: var(--kh-coral-deep);
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+  animation: yumDrift 6.4s ease-in-out infinite;
+}
+
+/* Word swap pop in the Rings section */
+@keyframes yumWordSwap {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.yum-word-swap {
+  display: inline-block;
+  animation: yumWordSwap 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth spring card entrance */
+@keyframes springSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-spring-up {
+  animation: springSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Continuous liquid slosh inside the drink bottle */
+@keyframes waveSlide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-wave-fast {
+  animation: waveSlide 3.4s linear infinite;
+}
+
+.animate-wave-slow {
+  animation: waveSlide 5.6s linear infinite reverse;
+}
+
+/* Gentle equalizer pulse for protein bars */
+@keyframes barBreath {
+  0%, 100% {
+    transform: scaleY(0.88);
+  }
+  50% {
+    transform: scaleY(1.06);
+  }
+}
+
+.animate-bar-breath {
+  transform-origin: bottom;
+  animation: barBreath 2.6s ease-in-out infinite;
+}
+
+/* Floating plate subtle bob */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.2s ease-in-out infinite;
+}
+
+/* Rising steam wisps for Chai cup */
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scaleX(0.9);
+  }
+  45% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scaleX(1.1);
+  }
+}
+
+.animate-steam {
+  animation: steamRise 2.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yum-hearing .yum-w,
+  .yum-bob,
+  .yum-cloud-bubble,
+  .yum-word-swap,
+  .animate-spring-up,
+  .animate-wave-fast,
+  .animate-wave-slow,
+  .animate-bar-breath,
+  .animate-float-gentle {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}

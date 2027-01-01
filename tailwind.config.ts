@@ -1,0 +1,63 @@
+import type { Config } from 'tailwindcss';
+
+export default {
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        kh: {
+          bg: 'var(--kh-bg)',
+          surface: 'var(--kh-surface)',
+          elevated: 'var(--kh-surface-elevated)',
+          border: 'var(--kh-border)',
+          ink: 'var(--kh-ink)',
+          muted: 'var(--kh-muted)',
+          primary: 'var(--kh-primary)',
+          'primary-hover': 'var(--kh-primary-hover)',
+          'primary-ink': 'var(--kh-primary-ink)',
+          'primary-soft': 'var(--kh-primary-soft)',
+          coral: 'var(--kh-coral)',
+          'coral-deep': 'var(--kh-coral-deep)',
+          'coral-light': 'var(--kh-coral-light)',
+          'coral-bubble': 'var(--kh-coral-bubble)',
+          'coral-rule': 'var(--kh-coral-rule)',
+          sunny: 'var(--kh-sunny)',
+          nori: 'var(--kh-nori)',
+          'nori-card': 'var(--kh-nori-card)',
+          donut: 'var(--kh-donut)',
+          warm: 'var(--kh-warm-amber)',
+          'warm-soft': 'var(--kh-warm-soft)',
+          error: 'var(--kh-error)',
+          protein: 'var(--kh-macro-protein)',
+          fats: 'var(--kh-macro-fats)',
+          carbs: 'var(--kh-macro-carbs)',
+          fiber: 'var(--kh-macro-fiber)',
+          calcium: 'var(--kh-macro-calcium)',
+          iron: 'var(--kh-macro-iron)',
+          vitc: 'var(--kh-macro-vitc)',
+          sodium: 'var(--kh-macro-sodium)',
+          sugar: 'var(--kh-macro-sugar)',
+          dark: 'var(--kh-dark-pill)',
+          'bento-blue': 'var(--kh-bento-blue)',
+          'bento-lime': 'var(--kh-bento-lime)',
+          'bento-amber': 'var(--kh-bento-amber)',
+          'bento-lavender': 'var(--kh-bento-lavender)',
+          'bottle-liquid': 'var(--kh-bottle-liquid)',
+          'bottle-cap': 'var(--kh-bottle-cap)',
+        },
+      },
+      fontFamily: {
+        serif: ['var(--kh-font-serif)'],
+        display: ['var(--kh-font-display)'],
+        sans: ['var(--kh-font-sans)'],
+      },
+      minHeight: {
+        tap: 'var(--kh-min-tap-target)',
+      },
+      minWidth: {
+        tap: 'var(--kh-min-tap-target)',
+      },
+    },
+  },
+  plugins: [],
+} satisfies Config;
